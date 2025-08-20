@@ -1,24 +1,17 @@
 import './style.css'
-import typescriptLogo from './typescript.svg'
-import viteLogo from '/vite.svg'
-import { setupCounter } from './counter.ts'
 
 document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
-  <div>
-    <a href="https://vite.dev" target="_blank">
-      <img src="${viteLogo}" class="logo" alt="Vite logo" />
-    </a>
-    <a href="https://www.typescriptlang.org/" target="_blank">
-      <img src="${typescriptLogo}" class="logo vanilla" alt="TypeScript logo" />
-    </a>
-    <h1>Vite + TypeScript</h1>
-    <div class="card">
-      <button id="counter" type="button"></button>
-    </div>
-    <p class="read-the-docs">
-      Click on the Vite and TypeScript logos to learn more
-    </p>
+  <div class="container">
   </div>
 `
-
-setupCounter(document.querySelector<HTMLButtonElement>('#counter')!)
+const container = document.querySelector(".container");
+for (let row = 0; row < 16; row++) {
+  const div: Element = document.createElement("div");
+  div.classList.add("row");
+  for (let col = 0; col < 16; col++) {
+    const box: Element = document.createElement("div");
+    box.classList.add("box");
+    div.appendChild(box);
+  }
+  container?.appendChild(div);
+}
