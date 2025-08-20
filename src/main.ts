@@ -17,6 +17,10 @@ function generateGrid(rows: number, cols: number): void {
       box.setAttribute("style", `height: ${GRID_DIMENSIONS / rows}px; 
                                  width: ${GRID_DIMENSIONS / cols}px; 
                                  border: slategray solid 1px;`);
+      box.addEventListener("mouseenter", (e: Event) => {
+        let element: HTMLElement = e.target as HTMLElement;
+        element.classList.toggle("fill");
+      })
       div.appendChild(box);
     }
     container?.appendChild(div);
