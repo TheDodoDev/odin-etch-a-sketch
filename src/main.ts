@@ -4,14 +4,26 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
   <div class="container">
   </div>
 `
+
+const GRID_DIMENSIONS: number = 720;
 const container = document.querySelector(".container");
-for (let row = 0; row < 16; row++) {
-  const div: Element = document.createElement("div");
-  div.classList.add("row");
-  for (let col = 0; col < 16; col++) {
-    const box: Element = document.createElement("div");
-    box.classList.add("box");
-    div.appendChild(box);
+function generateGrid(rows: number, cols: number): void {
+  for (let row = 0; row < rows; row++) {
+    const div: Element = document.createElement("div");
+    div.classList.add("row");
+    for (let col = 0; col < cols; col++) {
+      const box: Element = document.createElement("div");
+      box.classList.add("box");
+      box.setAttribute("style", `height: ${GRID_DIMENSIONS / rows}px; 
+                                 width: ${GRID_DIMENSIONS / cols}px; 
+                                 border: slategray solid 1px;`);
+      div.appendChild(box);
+    }
+    container?.appendChild(div);
   }
-  container?.appendChild(div);
 }
+
+const DEFAULT_ROWS = 16;
+const DEFAULT_COLS = 16;
+
+generateGrid(DEFAULT_ROWS, DEFAULT_COLS);
